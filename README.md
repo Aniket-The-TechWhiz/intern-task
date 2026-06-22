@@ -1,98 +1,173 @@
-<p align="center">
-  <a href="http://nestjs.com/" target="blank"><img src="https://nestjs.com/img/logo-small.svg" width="120" alt="Nest Logo" /></a>
-</p>
+# 💼 Compensation Insight API (NestJS)
 
-[circleci-image]: https://img.shields.io/circleci/build/github/nestjs/nest/master?token=abc123def456
-[circleci-url]: https://circleci.com/gh/nestjs/nest
+A scalable backend system built with **NestJS + Prisma + PostgreSQL** to manage salary data, company comparisons, and compensation analytics.  
+This project provides REST APIs for salary insights, company analytics, and benchmarking across roles, levels, and locations.
 
-  <p align="center">A progressive <a href="http://nodejs.org" target="_blank">Node.js</a> framework for building efficient and scalable server-side applications.</p>
-    <p align="center">
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/v/@nestjs/core.svg" alt="NPM Version" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/l/@nestjs/core.svg" alt="Package License" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/dm/@nestjs/common.svg" alt="NPM Downloads" /></a>
-<a href="https://circleci.com/gh/nestjs/nest" target="_blank"><img src="https://img.shields.io/circleci/build/github/nestjs/nest/master" alt="CircleCI" /></a>
-<a href="https://discord.gg/G7Qnnhy" target="_blank"><img src="https://img.shields.io/badge/discord-online-brightgreen.svg" alt="Discord"/></a>
-<a href="https://opencollective.com/nest#backer" target="_blank"><img src="https://opencollective.com/nest/backers/badge.svg" alt="Backers on Open Collective" /></a>
-<a href="https://opencollective.com/nest#sponsor" target="_blank"><img src="https://opencollective.com/nest/sponsors/badge.svg" alt="Sponsors on Open Collective" /></a>
-  <a href="https://paypal.me/kamilmysliwiec" target="_blank"><img src="https://img.shields.io/badge/Donate-PayPal-ff3f59.svg" alt="Donate us"/></a>
-    <a href="https://opencollective.com/nest#sponsor"  target="_blank"><img src="https://img.shields.io/badge/Support%20us-Open%20Collective-41B883.svg" alt="Support us"></a>
-  <a href="https://twitter.com/nestframework" target="_blank"><img src="https://img.shields.io/twitter/follow/nestframework.svg?style=social&label=Follow" alt="Follow us on Twitter"></a>
-</p>
-  <!--[![Backers on Open Collective](https://opencollective.com/nest/backers/badge.svg)](https://opencollective.com/nest#backer)
-  [![Sponsors on Open Collective](https://opencollective.com/nest/sponsors/badge.svg)](https://opencollective.com/nest#sponsor)-->
+---
 
-## Description
+## 🚀 Features
 
-[Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.
+- 🔐 Authentication (Register/Login with JWT)
+- 💰 Salary data management
+- 🏢 Company comparison APIs
+- 📊 Compensation analytics (levels, experience, location-based insights)
+- 📈 Salary percentile and insights generation
+- ⚡ Fast and modular NestJS architecture
+- 🧩 Prisma ORM for database management
 
-## Project setup
+---
 
-```bash
-$ npm install
-```
+## 🏗️ Tech Stack
 
-## Compile and run the project
+- **Backend:** NestJS (TypeScript)
+- **Database:** PostgreSQL
+- **ORM:** Prisma
+- **Auth:** JWT (Passport)
+- **Validation:** class-validator / class-transformer
 
-```bash
+---
+
+## 📁 Project Structure
+
+src/
+├── auth/              # Authentication module (register/login/JWT)
+├── user/              # User management
+├── salary/            # Salary CRUD & search APIs
+├── compensation/      # Company comparison & benchmarks
+├── analytics/         # Salary analytics (levels, experience, location)
+├── insights/          # Salary insights & percentile calculations
+├── prisma/            # Prisma service & config
+├── common/            # DTOs, guards, interceptors, utils
+└── main.ts            # Application entry point
+
+---
+
+## ⚙️ Project Setup
+
+### 1. Install dependencies
+
+npm install
+
+---
+
+### 2. Setup environment variables
+
+Create a `.env` file:
+
+DATABASE_URL=postgresql://USER:PASSWORD@HOST:PORT/DATABASE
+JWT_SECRET=your_secret_key
+PORT=3000
+
+---
+
+### 3. Run database migrations
+
+npx prisma migrate dev
+
+(Optional)
+npx prisma generate
+
+---
+
+### 4. Start the server
+
 # development
-$ npm run start
+npm run start:dev
 
-# watch mode
-$ npm run start:dev
+# production
+npm run start:prod
 
-# production mode
-$ npm run start:prod
-```
+---
 
-## Run tests
+Server runs at:
 
-```bash
-# unit tests
-$ npm run test
+http://localhost:3000
 
-# e2e tests
-$ npm run test:e2e
+---
 
-# test coverage
-$ npm run test:cov
-```
+## 📌 API Endpoints
 
-## Deployment
+### 🔐 Auth
+POST /auth/register
+POST /auth/login
 
-When you're ready to deploy your NestJS application to production, there are some key steps you can take to ensure it runs as efficiently as possible. Check out the [deployment documentation](https://docs.nestjs.com/deployment) for more information.
+---
 
-If you are looking for a cloud-based platform to deploy your NestJS application, check out [Mau](https://mau.nestjs.com), our official platform for deploying NestJS applications on AWS. Mau makes deployment straightforward and fast, requiring just a few simple steps:
+### 💰 Salary
+POST /salary
+GET  /salary/search
+GET  /salary/filter
 
-```bash
-$ npm install -g @nestjs/mau
-$ mau deploy
-```
+---
 
-With Mau, you can deploy your application in just a few clicks, allowing you to focus on building features rather than managing infrastructure.
+### 🏢 Company Comparison
+GET /compensation/company-compare
+GET /compensation/percentiles
 
-## Resources
+---
 
-Check out a few resources that may come in handy when working with NestJS:
+### 📊 Insights
+GET /insights/salary
 
-- Visit the [NestJS Documentation](https://docs.nestjs.com) to learn more about the framework.
-- For questions and support, please visit our [Discord channel](https://discord.gg/G7Qnnhy).
-- To dive deeper and get more hands-on experience, check out our official video [courses](https://courses.nestjs.com/).
-- Deploy your application to AWS with the help of [NestJS Mau](https://mau.nestjs.com) in just a few clicks.
-- Visualize your application graph and interact with the NestJS application in real-time using [NestJS Devtools](https://devtools.nestjs.com).
-- Need help with your project (part-time to full-time)? Check out our official [enterprise support](https://enterprise.nestjs.com).
-- To stay in the loop and get updates, follow us on [X](https://x.com/nestframework) and [LinkedIn](https://linkedin.com/company/nestjs).
-- Looking for a job, or have a job to offer? Check out our official [Jobs board](https://jobs.nestjs.com).
+---
 
-## Support
+### 📈 Analytics
+GET /analytics/companies
+GET /analytics/top-companies
+GET /analytics/experience
+GET /analytics/levels
+GET /analytics/location
 
-Nest is an MIT-licensed open source project. It can grow thanks to the sponsors and support by the amazing backers. If you'd like to join them, please [read more here](https://docs.nestjs.com/support).
+---
 
-## Stay in touch
+## 🧪 Testing
 
-- Author - [Kamil Myśliwiec](https://twitter.com/kammysliwiec)
-- Website - [https://nestjs.com](https://nestjs.com/)
-- Twitter - [@nestframework](https://twitter.com/nestframework)
+npm run test
+npm run test:e2e
+npm run test:cov
 
-## License
+---
 
-Nest is [MIT licensed](https://github.com/nestjs/nest/blob/master/LICENSE).
+## 📦 Example API Usage
+
+### Register User
+POST /auth/register
+Content-Type: application/json
+
+{
+  "email": "test@example.com",
+  "password": "123456"
+}
+
+---
+
+### Login User
+POST /auth/login
+Content-Type: application/json
+
+{
+  "email": "test@example.com",
+  "password": "123456"
+}
+
+---
+
+### Add Salary
+POST /salary
+Authorization: Bearer <token>
+
+{
+  "company": "Google",
+  "role": "Backend Engineer",
+  "salary": 2500000,
+  "experience": 3,
+  "location": "India"
+}
+
+---
+
+## 🧠 Project Goal
+
+- Help users understand real-world compensation trends
+- Compare salaries across companies and roles
+- Provide analytics for better career decisions
